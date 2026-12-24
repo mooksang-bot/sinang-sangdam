@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="2026-12-25-1">
+<meta name="app-version" content="2026-12-25-2">
 <meta name="theme-color" content="#7c5cbf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="신앙 상담">
 <title>신앙 상담</title>
-<link rel="manifest" href="manifest.json?v=2026-12-25-1">
-<link rel="icon" href="icon-192.png?v=2026-12-25-1" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-180.png?v=2026-12-25-1">
+<link rel="manifest" href="manifest.json?v=2026-12-25-2">
+<link rel="icon" href="icon-192.png?v=2026-12-25-2" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png?v=2026-12-25-2">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -75,7 +75,7 @@ function merge(remote){
 }
 function fbPull(){return fbAuth().then(function(t){if(!t)throw 0;
  return fetch(FB.db+"/sangdam/state.json?auth="+t)}).then(function(r){if(!r.ok)throw r.status;return r.json()})
- .then(function(d){FB.shared=true;merge(d);setSync("☁️ 실시간 연결됨 · 마스터와 상담자가 함께 봐요");render()})
+ .then(function(d){FB.shared=true;merge(d);setSync("☁️ 실시간 연결됨 · 마스터와 상담자가 함께 봐요");var ae=document.activeElement;var typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);if(!typing&&(view==="master"||view==="detail"||view==="done"||view==="home"))render()})
  .catch(function(){FB.shared=false;setSync("📱 이 기기에만 저장 중 · 실시간 공유는 준비 중이에요")})}
 var pushT=null;
 function save(){saveLocal();if(!FB.shared)return;clearTimeout(pushT);
