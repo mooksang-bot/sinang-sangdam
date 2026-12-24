@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="2026-12-25-2">
+<meta name="app-version" content="2026-12-25-3">
 <meta name="theme-color" content="#7c5cbf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="신앙 상담">
 <title>신앙 상담</title>
-<link rel="manifest" href="manifest.json?v=2026-12-25-2">
-<link rel="icon" href="icon-192.png?v=2026-12-25-2" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-180.png?v=2026-12-25-2">
+<link rel="manifest" href="manifest.json?v=2026-12-25-3">
+<link rel="icon" href="icon-192.png?v=2026-12-25-3" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png?v=2026-12-25-3">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -138,12 +138,12 @@ function render(){var m=document.getElementById("main");
  if(view==="qr")makeQR();
 }
 function go(v){view=v;render();document.getElementById("main").scrollTop=0}
-function vHome(){return '<div class="card"><div class="big">마음 나누기 시간이에요 🌿</div>'
- +'<p>심리·신앙·가족·학교/직장·인간관계·AI 시대 고민까지 40문항, 점수와 짧은 입력이 섞여 있어요. 모든 질문은 건너뛸 수 있어요.</p>'
- +'<div class="verse"><b>빌립보서 4:13</b><br>'+esc(DATA.verses["빌립보서 4:13"])+'</div></div>'
- +'<button onclick="go(\'code\')">상담 코드로 시작하기</button>'
+function vHome(){return '<button onclick="go(\'code\')">상담 코드로 시작하기</button>'
  +'<button class="ghost" onclick="go(\'masterPw\')">마스터 화면</button>'
  +'<p class="small2">상담자는 마스터 화면의 QR 코드를 찍으면 설치 없이 바로 시작해요.</p>'}
+function heartCard(){return '<div class="card"><div class="big">마음 나누기 시간이에요 🌿</div>'
+ +'<p>심리·신앙·가족·학교/직장·인간관계·AI 시대 고민까지 40문항, 점수와 짧은 입력이 섞여 있어요. 모든 질문은 건너뛸 수 있어요.</p>'
+ +'<div class="verse"><b>빌립보서 4:13</b><br>'+esc(DATA.verses["빌립보서 4:13"])+'</div></div>'}
 function vMasterPw(){var setup=!state.masterHash;
  return '<div class="card"><div class="big">'+(setup?"마스터 비밀번호를 정해 주세요":"마스터 비밀번호")+'</div>'
  +'<input id="pw" type="password" inputmode="numeric" placeholder="비밀번호">'
@@ -199,7 +199,7 @@ function vDetail(){var s=state.sessions[detailCode];if(!s)return vMaster();
  h+='</div>';
  return h;
 }
-function vCode(){return '<div class="card"><div class="big">상담 코드를 입력해 주세요</div>'
+function vCode(){return heartCard()+'<div class="card"><div class="big">상담 코드를 입력해 주세요</div>'
  +'<input id="codeIn" inputmode="numeric" placeholder="8자리 코드" value="'+esc(curCode)+'">'
  +'<button onclick="joinCode()">상담 시작하기</button>'
  +'<button class="ghost" onclick="go(\'home\')">처음으로</button></div>'}
@@ -208,7 +208,7 @@ function joinCode(){var c=document.getElementById("codeIn").value.trim();
   if(!state.sessions[c]){alert("코드를 찾지 못했어요. 마스터 화면의 코드를 다시 확인해 주세요.");return}
   curCode=c;var s=sess();
   if(s.name){qIdx=0;go("quiz")}else go("profile")})}
-function vProfile(){return '<div class="card"><div class="big">반가워요 🌿</div>'
+function vProfile(){return heartCard()+'<div class="card"><div class="big">반가워요 🌿</div>'
  +'<label>이름</label><input id="pname" placeholder="이름을 적어 주세요">'
  +'<label>성별</label><div class="row"><button class="opt" id="gF" onclick="pickGender(\'여자\')">여자</button><button class="opt" id="gM" onclick="pickGender(\'남자\')">남자</button></div>'
  +'<label>구분</label><div class="row"><button class="opt" id="rS" onclick="pickRole(\'student\')">대학생</button><button class="opt" id="rW" onclick="pickRole(\'worker\')">직장인</button></div>'
